@@ -26,7 +26,12 @@ class Project(models.Model):
     slug = models.SlugField(max_length=200, unique=True, null=True, blank=True)
     short_description = models.TextField(default='No description', blank=True)
     description = CKEditor5Field('Description', config_name='default')
-    image = models.ImageField(upload_to='projects/', blank=True, null=True)
+    image = models.ImageField(
+        upload_to='projects/',
+        blank=True,
+        null=True,
+        help_text="Upload an image, including an animated GIF. GIF animation is preserved."
+    )
     url = models.URLField(blank=True)
     github_url = models.URLField(blank=True)
     is_featured = models.BooleanField(default=False)
@@ -43,7 +48,7 @@ class Project(models.Model):
     relevance = models.IntegerField(choices=Relevance.choices, default=Relevance.MEDIUM)
 
     class CoverType(models.TextChoices):
-        IMAGE = 'IMAGE', 'Static Image'
+        IMAGE = 'IMAGE', 'Image / Animated GIF'
         THREEJS = 'THREEJS', 'Three.js Animation'
         HTML = 'HTML', 'Raw HTML Code'
     
@@ -66,7 +71,7 @@ class Project(models.Model):
         upload_to='projects/list_covers/', 
         blank=True, 
         null=True,
-        help_text="Optional: Different image for the list view. If empty, the main image is used."
+        help_text="Optional: Different image for the list view, including an animated GIF. If empty, the main image is used."
     )
     
     threejs_script = models.TextField(

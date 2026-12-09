@@ -198,6 +198,42 @@ class ProjectModelTest(TestCase):
         # Should not raise validation error
         project.full_clean()
 
+    def test_animated_gif_is_preserved_for_both_project_covers(self):
+        from io import BytesIO
+        import tempfile
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.test import override_settings
+
+        gif = BytesIO()
+        first_frame = Image.new("RGB", (2, 2), "red")
+        second_frame = Image.new("RGB", (2, 2), "blue")
+        first_frame.save(
+            gif,
+            format="GIF",
+            save_all=True,
+            append_images=[second_frame],
+            duration=100,
+            loop=0,
+        )
+        gif_bytes = gif.getvalue()
+
+        with tempfile.TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                project = Project(
+                    title="Animated GIF Covers",
+                    description="Test description",
+                    image=SimpleUploadedFile("detail.gif", gif_bytes, "image/gif"),
+                    list_image=SimpleUploadedFile("list.gif", gif_bytes, "image/gif"),
+                )
+                project.full_clean()
+                project.save()
+
+                with Image.open(project.image.path) as detail_cover:
+                    self.assertEqual(detail_cover.n_frames, 2)
+                with Image.open(project.list_image.path) as list_cover:
+                    self.assertEqual(list_cover.n_frames, 2)
+
 
 class ProjectDescriptionImageAdminTests(TestCase):
     def setUp(self):
