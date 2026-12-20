@@ -57,13 +57,21 @@ This document outlines completed work and the next planned features for the Web 
 
 ## 6. Editable Overall Description
 **Goal**: Manage the portfolio's overall introductory description from Django Admin instead of keeping it hardcoded in templates.
-- **Status**: **Planned**
+- **Status**: **Completed**
 - **Backend (Model)**:
-  - Add a model for the overall portfolio description, including the localized content required by the site.
-  - Configure it as editable from Django Admin and support the intended single/current description entry.
+  - Add a model for the English and Spanish portfolio descriptions, seeded from the existing About Me copy by migration.
+  - Configure it as editable from Django Admin and restrict it to a single current entry.
 - **Frontend (Templates)**:
-  - Replace the hardcoded overall description with the value from the model wherever it is displayed.
-  - Preserve the current language-aware presentation.
+  - Render the model content on the About Me page while preserving the current language-aware presentation.
+
+## 7. Editable Work Experience and Education
+**Goal**: Manage bilingual work experience and education entries from Django Admin.
+- **Status**: **Completed**
+- **Backend (Models)**:
+  - Add ordered, visible work experience and education entries with bilingual HTML/CSS content.
+  - Seed the existing entries and descriptions through a data migration.
+- **Frontend (Templates)**:
+  - Render the stored HTML/CSS on the About Me page in the existing English and Spanish views without changing the card layout.
 
 ---
 

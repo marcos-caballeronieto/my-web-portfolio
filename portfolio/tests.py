@@ -1,5 +1,5 @@
 from django.contrib.auth import get_user_model
-from django.test import SimpleTestCase, TestCase
+from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
 from .models import (
     Category,
@@ -9,6 +9,9 @@ from .models import (
     CertificateCategory,
     SkillCategory,
     Skill,
+    PortfolioDescription,
+    WorkExperience,
+    Education,
 )
 
 # Create your tests here.
@@ -269,6 +272,97 @@ class ProjectDescriptionImageAdminTests(TestCase):
             "![Preview](/media/projects/descriptions/preview.png)",
         )
         self.assertContains(response, 'name="description_images-1-image"')
+
+
+class PortfolioDescriptionTests(TestCase):
+    def test_about_displays_migrated_bilingual_descriptions(self):
+        response = self.client.get(reverse("about"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            "I am a 20-year-old Biomedical and Mechanical Engineering student",
+        )
+        self.assertContains(
+            response,
+            "Soy Marcos Caballero, un estudiante de 20 años",
+        )
+
+    def test_description_is_editable_in_admin_but_cannot_be_duplicated_or_deleted(self):
+        user = get_user_model().objects.create_superuser(
+            username="description-admin",
+            email="description-admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+        change_response = self.client.get(
+            reverse("admin:portfolio_portfoliodescription_change", args=[1])
+        )
+        self.assertEqual(change_response.status_code, 200)
+        self.assertContains(change_response, 'name="description_en"')
+        self.assertContains(change_response, 'name="description_es"')
+
+        from django.contrib import admin
+
+        model_admin = admin.site._registry[PortfolioDescription]
+        request = RequestFactory().get("/admin/")
+        request.user = user
+        self.assertFalse(model_admin.has_add_permission(request))
+        self.assertFalse(model_admin.has_delete_permission(request))
+
+
+class WorkExperienceEducationTests(TestCase):
+    def test_about_displays_migrated_bilingual_entries(self):
+        response = self.client.get(reverse("about"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["work_experiences"].count(), 2)
+        self.assertEqual(response.context["educations"].count(), 2)
+        self.assertContains(response, "Evaluated and refined multimodal AI outputs")
+        self.assertContains(response, "Evaluación y optimización de resultados de IA multimodal")
+        self.assertContains(response, "Year 4 (Professionalization)")
+        self.assertContains(response, "4º Curso (Profesionalización)")
+        self.assertContains(response, 'class="row g-3 mb-3"')
+        self.assertContains(response, 'class="badge bg-white text-dark border"')
+
+    def test_admin_can_add_work_experience_and_education(self):
+        user = get_user_model().objects.create_superuser(
+            username="timeline-admin",
+            email="timeline-admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(user)
+
+        work_response = self.client.post(
+            reverse("admin:portfolio_workexperience_add"),
+            {
+                "content_en": '<div class="mb-4 custom-role"><h5>New role</h5></div>',
+                "content_es": '<div class="mb-4 custom-role"><h5>Nuevo puesto</h5></div>',
+                "order": "3",
+                "is_visible": "on",
+                "_save": "Save",
+            },
+        )
+        self.assertEqual(work_response.status_code, 302)
+        self.assertTrue(WorkExperience.objects.filter(content_en__contains="New role").exists())
+
+        education_response = self.client.post(
+            reverse("admin:portfolio_education_add"),
+            {
+                "content_en": '<div class="mb-5 custom-education"><h5>New degree</h5></div>',
+                "content_es": '<div class="mb-5 custom-education"><h5>Nuevo grado</h5></div>',
+                "order": "3",
+                "is_visible": "on",
+                "_save": "Save",
+            },
+        )
+        self.assertEqual(education_response.status_code, 302)
+        self.assertTrue(Education.objects.filter(content_en__contains="New degree").exists())
+
+        about_response = self.client.get(reverse("about"))
+        self.assertContains(about_response, 'class="mb-4 custom-role"')
+        self.assertContains(about_response, 'class="mb-5 custom-education"')
 
 
 class CertificateModelTest(TestCase):

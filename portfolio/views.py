@@ -7,6 +7,9 @@ from .models import (
     CertificateCategory,
     SkillCategory,
     Skill,
+    PortfolioDescription,
+    WorkExperience,
+    Education,
 )
 
 # Create your views here.
@@ -68,6 +71,9 @@ def about(request):
         'language': language,
         'certificates': certificates,
         'skill_categories': skill_categories,
+        'portfolio_description': PortfolioDescription.objects.get(pk=1),
+        'work_experiences': WorkExperience.objects.filter(is_visible=True),
+        'educations': Education.objects.filter(is_visible=True),
     }
     return render(request, './about.html', context)
 

@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django import forms
+from django.db import models
 from django.utils.html import format_html
 from .models import (
     Project,
@@ -8,6 +10,9 @@ from .models import (
     CertificateCategory,
     SkillCategory,
     Skill,
+    PortfolioDescription,
+    WorkExperience,
+    Education,
 )
 
 
@@ -69,6 +74,49 @@ class ProjectAdmin(admin.ModelAdmin):
 
 admin.site.register(Project, ProjectAdmin)
 admin.site.register(Category)
+
+
+@admin.register(PortfolioDescription)
+class PortfolioDescriptionAdmin(admin.ModelAdmin):
+    fields = ("description_en", "description_es")
+
+    def has_add_permission(self, request):
+        return super().has_add_permission(request) and not PortfolioDescription.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class BilingualHTMLContentAdmin(admin.ModelAdmin):
+    list_display = ("id", "order", "is_visible")
+    list_editable = ("order", "is_visible")
+    formfield_overrides = {
+        models.TextField: {
+            "widget": forms.Textarea(attrs={"rows": 32, "cols": 120}),
+        },
+    }
+    fieldsets = (
+        ("English HTML/CSS", {
+            "fields": ("content_en",),
+        }),
+        ("Spanish HTML/CSS", {
+            "fields": ("content_es",),
+        }),
+        ("Display", {
+            "fields": ("order", "is_visible"),
+        }),
+    )
+
+
+@admin.register(WorkExperience)
+class WorkExperienceAdmin(BilingualHTMLContentAdmin):
+    pass
+
+
+@admin.register(Education)
+class EducationAdmin(BilingualHTMLContentAdmin):
+    pass
+
 
 class CertificateCategoryInline(admin.TabularInline):
     model = Certificate.categories.through

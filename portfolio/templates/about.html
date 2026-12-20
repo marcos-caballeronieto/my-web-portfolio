@@ -24,178 +24,23 @@
                     <div id="english-content">
                         <h1 class="mb-4 fw-bold">About Me</h1>
                         
-                        <p class="lead">I am a 20-year-old Biomedical and Mechanical Engineering student focused on Artificial Intelligence and AI development. I am especially interested in applying machine learning to medical imaging, biomedical signals, and healthcare data, combining technical curiosity with a strong foundation in engineering and human biology.</p>
-                        <p class="lead">Alongside my studies, I work as an AI Corrector and Prompt Engineer, reviewing and improving multimodal AI systems and the data used to train them. I build my skills through practical projects and self-directed learning in Python, PyTorch, signal processing, and biomedical data analysis, with the goal of developing useful and reliable AI solutions.</p>
+                        {{ portfolio_description.description_en|render_markdown|safe }}
                         <hr class="my-4">
 
+                        {% if work_experiences %}
                         <h4 class="mb-3"><i class="fas fa-briefcase me-2 text-dark"></i>Work Experience</h4>
-
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-start flex-column flex-md-row">
-                                <div>
-                                    <h5 class="fw-bold mb-0">AI Corrector / Prompt Engineer</h5>
-                                    <p class="text-primary fw-bold mb-1">Outlier.ai</p>
-                                </div>
-                                <span class="badge bg-light text-dark border">2024 - Present</span>
-                            </div>
-                            <p class="text-muted small mb-2">Remote / Madrid, Spain</p>
-                            <ul>
-                                <li>Evaluated and refined multimodal AI outputs—including text, image, video, and audio—to ensure high accuracy, contextual grounding, and safety.</li>
-                                <li>Reviewed and corrected AI-generated STEM and educational content, verifying factual rigor, clarity, and pedagogical tone.</li>
-                                <li>Designed complex prompts and comprehensive test cases to evaluate Large Language Models (LLMs) across diverse domains.</li>
-                                <li>Performed image/video grounding and description, as well as audio recording and correction, to build and refine robust training datasets.</li>
-                                <li>Collaborated cross-functionally with linguists and engineers to optimize AI-human interaction and ensure culturally and linguistically appropriate outputs.</li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-start flex-column flex-md-row">
-                                <div>
-                                    <h5 class="fw-bold mb-0">Cambridge Exam Supervisor</h5>
-                                    <p class="text-primary fw-bold mb-1">Cambridge Assessment English</p>
-                                </div>
-                                <span class="badge bg-light text-dark border">2024 - Present</span>
-                            </div>
-                            <p class="text-muted small mb-2">Madrid, Spain</p>
-                            <ul>
-                                <li>Assisted in exam coordination and supervision.</li>
-                                <li>Supported students during the exam process in a multilingual setting.</li>
-                            </ul>
-                        </div>
+                        {% for experience in work_experiences %}
+                        {{ experience.content_en|safe }}
+                        {% endfor %}
                         <hr class="my-4">
-                                                    
+                        {% endif %}
+
+                        {% if educations %}
                         <h4 class="mb-3"><i class="fas fa-graduation-cap me-2 text-dark"></i>Education</h4>
-                        
-                        <div class="mb-5 border-start border-4 border-primary ps-3">
-                            <div class="d-flex justify-content-between align-items-baseline">
-                                <h5 class="fw-bold text-primary mb-1">Bachelor's Degree in Biomedical Engineering</h5>
-                                <span class="badge bg-primary">2024 - Present</span>
-                            </div>
-                            <p class="text-muted fw-bold mb-2">Rey Juan Carlos University (URJC)</p>
-                            
-                            <p class="mb-3">
-                                Focus on AI applications in medicine and biology. Coursework includes Python for Biomedical Data, Signal Processing, and basic Machine Learning projects for healthcare data.
-                            </p>
-
-                            <div class="row g-3 mb-3">
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-success"><i class="fas fa-rocket me-2 text-success"></i>Career Opportunities</h6>
-                                        <ul class="small mb-0 ps-3">
-                                            <li>Medical Device Design & Electromedicine.</li>
-                                            <li>Health Information Systems (eHealth).</li>
-                                            <li>Clinical Big Data Analysis & Bioinformatics.</li>
-                                            <li>Pharmaceutical R&D and Biotech.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-dark"><i class="fas fa-tools me-2 text-dark"></i>Key Competencies</h6>
-                                        <div class="d-flex flex-wrap gap-1">
-                                            <span class="badge bg-white text-dark border">Python (Biomedical)</span>
-                                            <span class="badge bg-white text-dark border">Signal Processing</span>
-                                            <span class="badge bg-white text-dark border">Biostatistics</span>
-                                            <span class="badge bg-white text-dark border">AI & Machine Learning</span>
-                                            <span class="badge bg-white text-dark border">Physiology</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mt-3"><i class="fas fa-book me-2 text-dark"></i>Curriculum Structure</h6>
-                            <div class="accordion accordion-flush" id="accordionCurriculumBioEn">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="flush-headingOneBioEn">
-                                        <button class="accordion-button collapsed py-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOneBioEn">
-                                            <small class="fw-bold">View Course Breakdown</small>
-                                        </button>
-                                    </h2>
-                                    <div id="flush-collapseOneBioEn" class="accordion-collapse collapse" data-bs-parent="#accordionCurriculumBioEn">
-                                        <div class="accordion-body small">
-                                            <div class="row">
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>Year 1 (Fundamentals):</strong> Calculus, Algebra, Physics, Human Morphology, Programming, Biochemistry.
-                                                </div>
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>Year 2 (Core Engineering):</strong> Networks, Physiology, Analog/Digital Electronics, Statistics, Linear Systems.
-                                                </div>
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>Year 3 (Specialization):</strong> Biomedical Equipment, Databases, Signal Processing, Hospital Engineering, Pharmacology.
-                                                </div>
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>Year 4 (Professionalization):</strong> AI & Learning, Bioinformatics, Biomaterials, Medical Imaging, Big Data, External Internships.
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mb-5 border-start border-4 border-danger ps-3">
-                            <div class="d-flex justify-content-between align-items-baseline">
-                                <h5 class="fw-bold text-danger mb-1">Bachelor's Degree in Mechanical Engineering</h5>
-                                <span class="badge bg-danger">2025 - Present</span>
-                            </div>
-                            <p class="text-muted fw-bold mb-2">UNED (National Distance Education University)</p>
-                            
-                            <p class="mb-3">
-                                Focus on design, analysis, and optimization of mechanical systems. Projects involving computational simulations, structural analysis, and mechanical design optimization.
-                            </p>
-
-                            <div class="row g-3 mb-3">
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-success"><i class="fas fa-rocket me-2 text-success"></i>Career Opportunities</h6>
-                                        <ul class="small mb-0 ps-3">
-                                            <li>Machinery and Vehicle Design & Calculation.</li>
-                                            <li>Project Management & Industrial Plants.</li>
-                                            <li>Energy Management & Renewable Energies.</li>
-                                            <li>Structural Calculation & Industrial Construction.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-dark"><i class="fas fa-tools me-2 text-dark"></i>Key Competencies</h6>
-                                        <div class="d-flex flex-wrap gap-1">
-                                            <span class="badge bg-white text-dark border">Thermodynamics</span>
-                                            <span class="badge bg-white text-dark border">Fluid Mechanics</span>
-                                            <span class="badge bg-white text-dark border">Materials Science</span>
-                                            <span class="badge bg-white text-dark border">CAD (SolidWorks/CATIA)</span>
-                                            <span class="badge bg-white text-dark border">Manufacturing Tech</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mt-3"><i class="fas fa-book me-2 text-dark"></i>Curriculum Structure</h6>
-                            <div class="accordion accordion-flush" id="accordionCurriculumMecEn">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="flush-headingOneMecEn">
-                                        <button class="accordion-button collapsed py-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOneMecEn">
-                                            <small class="fw-bold">View Subject Breakdown</small>
-                                        </button>
-                                    </h2>
-                                    <div id="flush-collapseOneMecEn" class="accordion-collapse collapse" data-bs-parent="#accordionCurriculumMecEn">
-                                        <div class="accordion-body small">
-                                            <div class="row">
-                                                <div class="col-md-12 mb-2">
-                                                    <strong>Basic Subjects:</strong> Mathematics, Physics, Chemistry, Graphic Expression, Informatics, Statistics, Business.
-                                                </div>
-                                                <div class="col-md-12 mb-2">
-                                                    <strong>Fundamental Subjects:</strong> Solid Mechanics, Elasticity & Strength of Materials, Thermal Engineering, Fluid Mechanics, Machine Theory.
-                                                </div>
-                                                <div class="col-md-12 mb-2">
-                                                    <strong>Specific Technology:</strong> Mechanical Technology, Machine Calculation & Design, Industrial Structures, Materials Engineering.
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {% for education in educations %}
+                        {{ education.content_en|safe }}
+                        {% endfor %}
+                        {% endif %}
 
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h4 class="mb-0"><i class="fas fa-trophy me-2 text-dark"></i>Certificates & Courses</h4>
@@ -299,177 +144,22 @@
                     <div id="spanish-content" style="display: none;">
                         <h1 class="mb-4 fw-bold">Sobre Mí</h1>
                         
-                        <p class="lead">Soy Marcos Caballero, un estudiante de 20 años de Ingeniería Biomédica e Ingeniería Mecánica, enfocado en la Inteligencia Artificial y el desarrollo de soluciones basadas en IA. Me interesa especialmente aplicar el aprendizaje automático a la imagen médica, las señales biomédicas y los datos sanitarios, combinando la curiosidad técnica con una sólida base en ingeniería y biología humana.</p>
-                        <p class="lead">Además de mis estudios, trabajo como AI Corrector e Ingeniero de Prompts, revisando y mejorando sistemas de IA multimodal y los datos utilizados para entrenarlos. Desarrollo mis habilidades mediante proyectos prácticos y aprendizaje autodidacta en Python, PyTorch, procesamiento de señales y análisis de datos biomédicos, con el objetivo de crear soluciones de IA útiles y fiables.</p>
+                        {{ portfolio_description.description_es|render_markdown|safe }}
                         <hr class="my-4">
 
+                        {% if work_experiences %}
                         <h4 class="mb-3"><i class="fas fa-briefcase me-2 text-dark"></i>Experiencia Laboral</h4>
+                        {% for experience in work_experiences %}
+                        {{ experience.content_es|safe }}
+                        {% endfor %}
+                        {% endif %}
 
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-start flex-column flex-md-row">
-                                <div>
-                                    <h5 class="fw-bold mb-0">AI Corrector / Prompt Engineer</h5>
-                                    <p class="text-primary fw-bold mb-1">Outlier.ai</p>
-                                </div>
-                                <span class="badge bg-light text-dark border">2024 - Presente</span>
-                            </div>
-                            <p class="text-muted small mb-2">Remoto / Madrid, España</p>
-                            <ul>
-                                <li>Evaluación y optimización de resultados de IA multimodal, incluyendo texto, imagen, vídeo y audio, para asegurar una alta precisión, anclaje contextual (grounding) y seguridad.</li>
-                                <li>Revisión y corrección de contenido educativo y de disciplinas STEM generado por IA, verificando su rigor factual, claridad y tono pedagógico.</li>
-                                <li>Diseño de prompts complejos y casos de prueba exhaustivos para evaluar Grandes Modelos de Lenguaje (LLMs) en diversos dominios.</li>
-                                <li>Ejecución de tareas de descripción y grounding visual (imagen y vídeo), así como grabación y corrección de audio, para construir y perfeccionar conjuntos de datos de entrenamiento.</li>
-                                <li>Colaboración interdisciplinar con lingüistas e ingenieros para optimizar la interacción humano-IA y garantizar respuestas cultural y lingüísticamente apropiadas.</li>
-                            </ul>
-                        </div>
-
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-start flex-column flex-md-row">
-                                <div>
-                                    <h5 class="fw-bold mb-0">Supervisor de Exámenes Cambridge</h5>
-                                    <p class="text-primary fw-bold mb-1">Cambridge Assessment English</p>
-                                </div>
-                                <span class="badge bg-light text-dark border">2024 - Presente</span>
-                            </div>
-                            <p class="text-muted small mb-2">Madrid, España</p>
-                            <ul>
-                                <li>Asistencia en la coordinación y supervisión de exámenes oficiales.</li>
-                                <li>Apoyo a estudiantes durante el proceso de evaluación en un entorno multilingüe.</li>
-                            </ul>
-                        </div>
-                    
+                        {% if educations %}
                         <h4 class="mb-3"><i class="fas fa-graduation-cap me-2 text-dark"></i>Educación</h4>
-                    
-                        <div class="mb-5 border-start border-4 border-primary ps-3">
-                            <div class="d-flex justify-content-between align-items-baseline">
-                                <h5 class="fw-bold text-primary mb-1">Grado en Ingeniería Biomédica (Inglés)</h5>
-                                <span class="badge bg-primary">2024 - Presente</span>
-                            </div>
-                            <p class="text-muted fw-bold mb-2">Universidad Rey Juan Carlos (Campus Fuenlabrada)</p>
-                            
-                            <p class="mb-3">
-                                Enfoque en aplicaciones de IA en medicina y biología. Proyectos de simulación, modelado y técnicas básicas de Machine Learning para datos sanitarios.
-                            </p>
-
-                            <div class="row g-3 mb-3">
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-success"><i class="fas fa-rocket me-2 text-success"></i>Utilidad Profesional</h6>
-                                        <ul class="small mb-0 ps-3">
-                                            <li>Diseño de dispositivos médicos y electromedicina.</li>
-                                            <li>Sistemas de información hospitalaria (eHealth).</li>
-                                            <li>Análisis de Big Data clínico y Bioinformática.</li>
-                                            <li>Investigación y desarrollo farmacéutico.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-dark"><i class="fas fa-tools me-2 text-dark"></i>Competencias Clave</h6>
-                                        <div class="d-flex flex-wrap gap-1">
-                                            <span class="badge bg-white text-dark border">Python (Data Science)</span>
-                                            <span class="badge bg-white text-dark border">Procesado de Señales</span>
-                                            <span class="badge bg-white text-dark border">Bioestadística</span>
-                                            <span class="badge bg-white text-dark border">IA & Machine Learning</span>
-                                            <span class="badge bg-white text-dark border">Álgebra Lineal</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mt-3"><i class="fas fa-book me-2 text-dark"></i>Estructura del Plan de Estudios</h6>
-                            <div class="accordion accordion-flush" id="accordionCurriculumBioEs">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="flush-headingOneBioEs">
-                                        <button class="accordion-button collapsed py-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOneBioEs">
-                                            <small class="fw-bold">Ver desglose por cursos</small>
-                                        </button>
-                                    </h2>
-                                    <div id="flush-collapseOneBioEs" class="accordion-collapse collapse" data-bs-parent="#accordionCurriculumBioEs">
-                                        <div class="accordion-body small">
-                                            <div class="row">
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>1º Curso (Fundamentos):</strong> Cálculo, Álgebra, Física, Anatomía Humana, Programación, Bioquímica.
-                                                </div>
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>2º Curso (Ingeniería Core):</strong> Redes, Fisiología, Electrónica (Analógica/Digital), Estadística, Sistemas Lineales.
-                                                </div>
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>3º Curso (Especialización):</strong> Equipamiento Biomédico, Bases de Datos, Procesado de Señales, Ingeniería Hospitalaria, Farmacología.
-                                                </div>
-                                                <div class="col-md-6 mb-2">
-                                                    <strong>4º Curso (Profesionalización):</strong> Inteligencia Artificial, Bioinformática, Biomateriales, Imagen Médica, Big Data, Prácticas Externas.
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mb-5 border-start border-4 border-danger ps-3">
-                            <div class="d-flex justify-content-between align-items-baseline">
-                                <h5 class="fw-bold text-danger mb-1">Grado en Ingeniería Mecánica</h5>
-                                <span class="badge bg-danger">2024 - Presente</span>
-                            </div>
-                            <p class="text-muted fw-bold mb-2">UNED (Universidad Nacional de Educación a Distancia)</p>
-                            
-                            <p class="mb-3">
-                                Enfoque en diseño, análisis y optimización de sistemas mecánicos. Proyectos que incluyen simulaciones computacionales, análisis estructural y diseño mecánico.
-                            </p>
-
-                            <div class="row g-3 mb-3">
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-success"><i class="fas fa-rocket me-2 text-success"></i>Utilidad Profesional</h6>
-                                        <ul class="small mb-0 ps-3">
-                                            <li>Diseño y cálculo de maquinaria y vehículos.</li>
-                                            <li>Dirección de proyectos y plantas industriales.</li>
-                                            <li>Gestión energética y energías renovables.</li>
-                                            <li>Cálculo de estructuras y construcción industrial.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="p-3 bg-light rounded h-100">
-                                        <h6 class="fw-bold text-dark"><i class="fas fa-tools me-2 text-dark"></i>Competencias Clave</h6>
-                                        <div class="d-flex flex-wrap gap-1">
-                                            <span class="badge bg-white text-dark border">Termodinámica</span>
-                                            <span class="badge bg-white text-dark border">Mecánica de Fluidos</span>
-                                            <span class="badge bg-white text-dark border">Ciencia de Materiales</span>
-                                            <span class="badge bg-white text-dark border">CAD (SolidWorks/CATIA)</span>
-                                            <span class="badge bg-white text-dark border">Tecnología Fabricación</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mt-3"><i class="fas fa-book me-2 text-dark"></i>Estructura del Plan de Estudios</h6>
-                            <div class="accordion accordion-flush" id="accordionCurriculumMecEs">
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="flush-headingOneMecEs">
-                                        <button class="accordion-button collapsed py-2 bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOneMecEs">
-                                            <small class="fw-bold">Ver desglose de materias</small>
-                                        </button>
-                                    </h2>
-                                    <div id="flush-collapseOneMecEs" class="accordion-collapse collapse" data-bs-parent="#accordionCurriculumMecEs">
-                                        <div class="accordion-body small">
-                                            <div class="row">
-                                                <div class="col-md-12 mb-2">
-                                                    <strong>Materias Básicas:</strong> Matemáticas, Física, Química, Expresión Gráfica, Informática, Estadística, Empresa.
-                                                </div>
-                                                <div class="col-md-12 mb-2">
-                                                    <strong>Materias Fundamentales:</strong> Mecánica del Sólido, Elasticidad y Resistencia de Materiales, Ingeniería Térmica, Mecánica de Fluidos, Teoría de Máquinas.
-                                                </div>
-                                                <div class="col-md-12 mb-2">
-                                                    <strong>Tecnología Específica:</strong> Tecnología Mecánica, Cálculo y Diseño de Máquinas, Estructuras y Construcciones Industriales, Ingeniería de Materiales.
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {% for education in educations %}
+                        {{ education.content_es|safe }}
+                        {% endfor %}
+                        {% endif %}
 
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h4 class="mb-0"><i class="fas fa-trophy me-2 text-dark"></i>Certificados y Cursos</h4>

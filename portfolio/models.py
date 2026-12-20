@@ -17,6 +17,71 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
+
+class PortfolioDescription(models.Model):
+    description_en = CKEditor5Field(
+        verbose_name="Description (EN)",
+        config_name="default",
+    )
+    description_es = CKEditor5Field(
+        verbose_name="Description (ES)",
+        config_name="default",
+    )
+
+    class Meta:
+        verbose_name = "Portfolio description"
+        verbose_name_plural = "Portfolio description"
+
+    def __str__(self):
+        return "Portfolio description"
+
+
+class WorkExperience(models.Model):
+    content_en = models.TextField(
+        default="",
+        verbose_name="HTML/CSS content (EN)",
+        help_text="Enter the complete English card markup, including any CSS styles.",
+    )
+    content_es = models.TextField(
+        default="",
+        verbose_name="HTML/CSS content (ES)",
+        help_text="Enter the complete Spanish card markup, including any CSS styles.",
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Display order (lower numbers appear first)")
+    is_visible = models.BooleanField(default=True, verbose_name="Visible")
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = "Work experience"
+        verbose_name_plural = "Work experience"
+
+    def __str__(self):
+        return f"Work experience {self.pk or 'new'}"
+
+
+class Education(models.Model):
+    content_en = models.TextField(
+        default="",
+        verbose_name="HTML/CSS content (EN)",
+        help_text="Enter the complete English education markup, including accordion and CSS styles.",
+    )
+    content_es = models.TextField(
+        default="",
+        verbose_name="HTML/CSS content (ES)",
+        help_text="Enter the complete Spanish education markup, including accordion and CSS styles.",
+    )
+    order = models.PositiveIntegerField(default=0, help_text="Display order (lower numbers appear first)")
+    is_visible = models.BooleanField(default=True, verbose_name="Visible")
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = "Education"
+        verbose_name_plural = "Education"
+
+    def __str__(self):
+        return f"Education {self.pk or 'new'}"
+
+
 class Project(models.Model):
     """
     Represents a project in the portfolio.
